@@ -41,7 +41,7 @@ lower-risk solutions among those that are similarly good on return), set
 `risk_aversion > 0`.
 
 ### The factor model
-
+decompose relative factors: level rate, slop, curvature, spread,liquidity etc.
 Rather than estimating covariance directly between e.g. UST_30Y and
 Belgium_15Y (noisy, needs lots of clean aligned history, and gets worse the
 more buckets you add), we decompose each bucket's return into a small number
