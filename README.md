@@ -3,7 +3,7 @@
 A benchmark-relative (active-weight) mean-variance optimizer for a universe of
 US Treasuries and European government bonds, using a factor model for the
 covariance matrix. Built to be extended with real DV01s, real benchmark
-weights, and real historical covariance once you're back at your desk.
+weights, and real historical covariance.
 
 ## Files
 
