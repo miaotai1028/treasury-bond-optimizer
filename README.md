@@ -62,7 +62,7 @@ legs because they're duration-matched. The optimizer is doing the same
 decomposition, just simultaneously across the whole universe instead of one
 hand-built pair at a time.
 
-## What's a placeholder right now (and needs your real numbers)
+## What's a placeholder right now (and needs real numbers)
 
 Everything market-data-related in `universe.py` and `factor_model.py` is a
 placeholder, clearly marked in comments:
@@ -84,7 +84,7 @@ placeholder, clearly marked in comments:
 
 ## Swapping in real historical data later
 
-When you're back at your desk with real time series:
+with real time series:
 
 1. Compute historical bucket-level returns for each (issuer, maturity) pair.
 2. Either:
