@@ -8,7 +8,7 @@ Each bucket carries the metadata the optimizer needs:
     - benchmark weight (what the index holds)
     - expected excess return (your view -- carry/rolldown, mean reversion signal, discretionary)
 
-This is deliberately just data. No optimization logic lives here, so you can edit/extend
+This is deliberately just data. No optimization logic lives here, so can be edit/extend
 the universe (add Italy, add 7Y points, etc.) without touching the optimizer code.
 """
 
@@ -53,7 +53,7 @@ buckets["bucket_id"] = buckets["issuer"] + "_" + buckets["maturity"].astype(str)
 buckets = buckets.set_index("bucket_id")
 
 # ---------------------------------------------------------------------------
-# 2. DV01 per bucket (placeholder values -- replace with your portfolio system's numbers)
+# 2. DV01 per bucket (placeholder values -- replace with real portfolio system's numbers)
 # ---------------------------------------------------------------------------
 # Convention here: DV01 per 100 notional, in EUR for EUR-curve bonds and USD for UST,
 # i.e. price change for a 1bp parallel move, per 100 face value.
@@ -85,10 +85,10 @@ buckets["benchmark_weight"] = buckets["benchmark_weight"] / buckets["benchmark_w
 assert abs(buckets["benchmark_weight"].sum() - 1.0) < 1e-9, "Benchmark weights must sum to 1"
 
 # ---------------------------------------------------------------------------
-# 4. Expected excess returns (your views -- placeholder zeros except where you have a thesis)
+# 4. Expected excess returns (personal views -- placeholder zeros except where there is a thesis)
 # ---------------------------------------------------------------------------
-# This is where carry/rolldown or your z-score-driven view goes.
-# Placeholder: small positive view on Netherlands (scarcity thesis), small negative on Belgium
+# This is where carry/rolldown or z-score-driven view goes.
+# Placeholder: small positive view on Netherlands (scarcity issuance), small negative on Belgium
 # (supply pressure), zero elsewhere. Units: bp of excess return over the horizon.
 expected_return_placeholder = {b: 0.0 for b in buckets.index}
 expected_return_placeholder["Netherlands_30Y"] = 8.0   # bp, scarcity view
