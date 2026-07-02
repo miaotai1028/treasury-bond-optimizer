@@ -257,4 +257,4 @@ if __name__ == "__main__":
     # model get upgraded to real data here.
     from universe import benchmark_weights_placeholder, expected_return_placeholder
     buckets = build_universe_from_data(benchmark_weights_placeholder, expected_return_placeholder)
-    print(buckets[["issuer", "maturity", "dv01", "benchmark_weight", "expected_return_bp"]])
+print(buckets[["issuer", "maturity", "dv01", "benchmark_weight", "expected_return_bp"]].to_string())
