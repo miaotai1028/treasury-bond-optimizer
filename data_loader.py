@@ -54,7 +54,8 @@ def fetch_fred_series(series_ids, start="2015-01-01"):
     ids = ",".join(series_ids) if isinstance(series_ids, (list, tuple)) else series_ids
     url = f"{FRED_CSV}?id={ids}&cosd={start}"
     df = pd.read_csv(url)
-    df = df.rename(columns={"DATE": "date"})
+    date_col = "observation_date" if "observation_date" in df.columns else "DATE"
+    df = df.rename(columns={date_col: "date"})
     df["date"] = pd.to_datetime(df["date"])
     df = df.set_index("date")
     for col in df.columns:
