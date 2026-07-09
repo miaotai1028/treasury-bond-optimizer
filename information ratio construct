@@ -1,0 +1,60 @@
+#Here’s a complete, runnable Python example for calculating the Information Ratio (IR) in portfolio construction.
+#The Information Ratio measures the risk-adjusted excess return of a portfolio relative to a benchmark: ratio of the difference between portfolio returns and benchmanrk's return(tracking error), versus the standard deviation of active returns (tracking error)
+
+import numpy as np
+import pandas as pd
+
+def information_ratio(portfolio_returns, benchmark_returns):
+    """
+    Calculate the Information Ratio (IR) between a portfolio and a benchmark.
+
+    Parameters:
+        portfolio_returns (pd.Series or np.ndarray): Periodic portfolio returns.
+        benchmark_returns (pd.Series or np.ndarray): Periodic benchmark returns.
+
+    Returns:
+        float: Information Ratio value.
+    """
+    # Convert to pandas Series for consistency
+    portfolio_returns = pd.Series(portfolio_returns)
+    benchmark_returns = pd.Series(benchmark_returns)
+
+    # Input validation
+    if len(portfolio_returns) != len(benchmark_returns):
+        raise ValueError("Portfolio and benchmark returns must have the same length.")
+    if portfolio_returns.isnull().any() or benchmark_returns.isnull().any():
+        raise ValueError("Return series contain NaN values. Please clean the data.")
+
+    # Calculate active returns
+    active_returns = portfolio_returns - benchmark_returns
+
+    # Mean active return
+    mean_active_return = active_returns.mean()
+
+    # Tracking error (std dev of active returns)
+    tracking_error = active_returns.std(ddof=1)  # sample std deviation
+
+    if tracking_error == 0:
+        raise ZeroDivisionError("Tracking error is zero; cannot compute Information Ratio.")
+
+    # Information Ratio
+    return mean_active_return / tracking_error
+
+
+# ===== Example Usage =====
+if __name__ == "__main__":
+    # Example monthly returns (in decimal form)
+    portfolio = [0.02, 0.015, -0.005, 0.03, 0.01, 0.025]
+    benchmark = [0.018, 0.012, -0.004, 0.028, 0.009, 0.02]
+
+    ir_value = information_ratio(portfolio, benchmark)
+    print(f"Information Ratio: {ir_value:.4f}")
+
+# Key Points
+# Input Format: Returns should be in decimal form (e.g., 2% → 0.02).
+# Tracking Error: Standard deviation of active returns; higher tracking error lowers IR.
+# Interpretation:
+# IR > 0.5 → Good
+# IR > 1.0 → Excellent
+# IR < 0 → Underperforming benchmark
+# ✅ This code is self-contained, handles NaN values, length mismatches, and zero tracking error.
